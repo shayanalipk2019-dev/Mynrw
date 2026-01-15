@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DarkzHub | Scripts And Builder</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --accent: #ff4747; --bg: #030305; --sidebar: #08080c;
+            --card: #0c0c12; --border: #1a1a24; --text: #ffffff; --subtext: #8e8e9c;
+        }
+
+        * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        body { margin: 0; background: var(--bg); color: var(--text); display: flex; height: 100vh; overflow: hidden; }
+
+        /* Sidebar */
+        .sidebar { width: 280px; background: var(--sidebar); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 100; }
+        .side-header { padding: 30px; border-bottom: 1px solid var(--border); }
+        .logo-text { font-size: 24px; font-weight: 800; letter-spacing: -1px; }
+        .logo-text span { color: var(--accent); }
+        
+        .nav-items { padding: 20px; flex: 1; }
+        .nav-btn { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 12px; cursor: pointer; color: var(--subtext); margin-bottom: 5px; font-weight: 600; }
+        .nav-btn:hover { background: #11111a; color: #fff; }
+        .nav-btn.active { background: var(--accent); color: white; }
+
+        /* Main Screen */
+        .main { flex: 1; overflow-y: auto; background: radial-gradient(circle at top right, #1a1010, transparent); position: relative; }
+        .screen { display: none; padding: 40px; }
+        .screen.active { display: block; }
+
+        /* Modern Builder Grid */
+        .builder-grid { display: grid; grid-template-columns: 350px 1fr; gap: 25px; }
+        .tab-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 15px; }
+        
+        /* Elements Styling */
+        .el-list { margin-top: 15px; display: flex; flex-direction: column; gap: 8px; }
+        .el-item { background: #07070a; border: 1px solid #1a1a22; padding: 12px 15px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; border-left: 3px solid var(--accent); }
+        .el-item:hover { transform: translateX(5px); background: #111118; border-color: var(--accent); }
+        .el-type-tag { font-size: 9px; font-weight: 800; color: var(--accent); background: rgba(255, 71, 71, 0.1); padding: 3px 8px; border-radius: 4px; }
+
+        /* Modern Mockup */
+        .mockup { width: 100%; height: 500px; background: #08080c; border: 1px solid var(--border); border-radius: 20px; display: flex; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+        .mock-nav { width: 180px; background: #050508; border-right: 1px solid var(--border); padding: 20px; }
+        .mock-body { flex: 1; padding: 30px; }
+        .mock-ui-name { font-weight: 800; font-size: 14px; color: var(--accent); margin-bottom: 20px; display: block; }
+
+        /* Sliding Inspector */
+        .inspector { position: fixed; right: -400px; top: 0; bottom: 0; width: 400px; background: var(--card); border-left: 1px solid var(--border); z-index: 500; padding: 40px; box-shadow: -20px 0 50px rgba(0,0,0,0.5); visibility: hidden; }
+        .inspector.open { right: 0; visibility: visible; }
+        
+        input, textarea, select { width: 100%; background: #050508; border: 1px solid var(--border); padding: 14px; color: #fff; border-radius: 10px; margin-top: 8px; outline: none; }
+        .primary-btn { background: var(--accent); color: white; border: none; padding: 15px; border-radius: 10px; font-weight: 800; cursor: pointer; width: 100%; margin-top: 20px; }
+        
+        .add-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 15px; }
+        .mini-btn { background: #16161e; border: 1px solid #333; color: #fff; font-size: 10px; padding: 8px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+        .mini-btn:hover { background: var(--accent); border-color: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="side-header">
+            <div class="logo-text">Darkz<span>UiBuilding</span></div>
+        </div>
+        <div class="nav-items">
+            <div class="nav-btn active" onclick="setTab('dashboard')"><i data-lucide="layout"></i> Dashboard</div>
+            <div class="nav-btn" onclick="setTab('builder')"><i data-lucide="cpu"></i> UI Builder</div>
+            <div class="nav-btn" onclick="setTab('gen')"><i data-lucide="terminal"></i> Loadstring Gen</div>
+            <div class="nav-btn" onclick="setTab('config')"><i data-lucide="settings"></i> Global Settings</div>
+        </div>
+        <div style="padding: 20px;">
+            <button class="primary-btn" onclick="exportScript()">EXPORT FULL LUA</button>
+        </div>
+    </div>
+
+    <div class="main">
+        <div id="screen-dashboard" class="screen active">
+            <h1>Quick Scripts</h1>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                <div class="tab-card">
+                    <h3>99nights</h3>
+                    <button class="primary-btn" onclick="copy('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/XXSCRIPTS/Darkz-99nights/refs/heads/main/noskidlilbrohaha.lua&quot;))()')">Copy Script</button>
+                </div>
+                <div class="tab-card">
+                    <h3>Forsaken</h3>
+                    <button class="primary-btn" onclick="copy('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/XXSCRIPTS/Darksaken/refs/heads/main/DarkzScriptsnoskid.lua&quot;))()')">Copy Script</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-builder" class="screen">
+            <div class="builder-grid">
+                <div>
+                    <button class="primary-btn" style="margin-top:0" onclick="addTab()">+ Add New Tab</button>
+                    <div id="tabs-list" style="margin-top:20px;"></div>
+                </div>
+                <div class="mockup">
+                    <div class="mock-nav" id="mock-nav"></div>
+                    <div class="mock-body">
+                        <span class="mock-ui-name" id="prev-ui-name">StrikeX Hub</span>
+                        <h2 id="prev-tab-title" style="margin:0;">Home</h2>
+                        <div id="mock-content" style="margin-top:20px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-config" class="screen">
+            <div class="tab-card" style="max-width:500px;">
+                <h2>Global UI Config</h2>
+                <label>Window Name</label>
+                <input type="text" id="ui-name" value="StrikeX Hub" oninput="updateUI()">
+                <label style="display:block; margin-top:20px;">Intro Text</label>
+                <input type="text" id="intro-text" value="Blz">
+                <label style="display:block; margin-top:20px;">Logo Asset ID</label>
+                <input type="text" id="intro-logo" value="136775034024417">
+            </div>
+        </div>
+
+        <div id="screen-gen" class="screen">
+            <div class="tab-card" style="max-width:500px; margin:0 auto;">
+                <h2>Loadstring Generator</h2>
+                <input type="text" id="ls-url" placeholder="Paste RAW script URL here...">
+                <button class="primary-btn" onclick="genLS()">Generate & Copy</button>
+            </div>
+        </div>
+
+        <div id="inspector" class="inspector">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 id="ins-type">Edit Element</h2>
+                <i data-lucide="x" style="cursor:pointer" onclick="closeInspector()"></i>
+            </div>
+            <label>Title</label>
+            <input type="text" id="ins-title">
+            <label style="display:block; margin-top:15px;">Description</label>
+            <input type="text" id="ins-desc">
+            
+            <div id="ins-extra"></div> <label style="display:block; margin-top:15px;">Lua Callback Code</label>
+            <textarea id="ins-code" style="height:150px; font-family:monospace; font-size:12px;"></textarea>
+            
+            <button class="primary-btn" onclick="saveElement()">Apply Changes</button>
+            <button class="primary-btn" style="background:#222; margin-top:10px;" onclick="deleteElement()">Delete Element</button>
+        </div>
+    </div>
+
+    <script>
+        let DATA = { tabs: [] };
+        let activeTabIdx = 0;
+        let activeElIdx = null;
+
+        function setTab(s) {
+            document.querySelectorAll('.screen').forEach(scr => scr.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('screen-'+s).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function copy(t) { navigator.clipboard.writeText(t); alert("Copied!"); }
+
+        function addTab() {
+            const n = prompt("Tab Name:");
+            if(n) { DATA.tabs.push({ title: n, icon: 'home', elements: [] }); activeTabIdx = DATA.tabs.length-1; updateUI(); }
+        }
+
+        function addEl(type) {
+            let el = { type, title: "New " + type, desc: "Description here", code: 'print("StrikeX Activated")' };
+            if(type === 'Slider') { el.min = 0; el.max = 100; el.def = 50; }
+            if(type === 'Dropdown') { el.options = '{"Option 1", "Option 2"}'; }
+            DATA.tabs[activeTabIdx].elements.push(el);
+            updateUI();
+        }
+
+        function openInspector(tIdx, eIdx) {
+            activeTabIdx = tIdx; activeElIdx = eIdx;
+            const el = DATA.tabs[tIdx].elements[eIdx];
+            const ins = document.getElementById('inspector');
+            const extra = document.getElementById('ins-extra');
+            
+            document.getElementById('ins-type').innerText = el.type;
+            document.getElementById('ins-title').value = el.title;
+            document.getElementById('ins-desc').value = el.desc;
+            document.getElementById('ins-code').value = el.code;
+            
+            extra.innerHTML = "";
+            if(el.type === 'Slider') {
+                extra.innerHTML = `<label>Min</label><input type="number" id="ins-min" value="${el.min}">
+                                   <label>Max</label><input type="number" id="ins-max" value="${el.max}">`;
+            } else if(el.type === 'Dropdown') {
+                extra.innerHTML = `<label>Options (Lua Table)</label><input type="text" id="ins-opts" value='${el.options}'>`;
+            }
+
+            ins.classList.add('open');
+        }
+
+        function saveElement() {
+            const el = DATA.tabs[activeTabIdx].elements[activeElIdx];
+            el.title = document.getElementById('ins-title').value;
+            el.desc = document.getElementById('ins-desc').value;
+            el.code = document.getElementById('ins-code').value;
+            if(el.type === 'Slider') { 
+                el.min = document.getElementById('ins-min').value; 
+                el.max = document.getElementById('ins-max').value; 
+            }
+            if(el.type === 'Dropdown') el.options = document.getElementById('ins-opts').value;
+            closeInspector();
+            updateUI();
+        }
+
+        function deleteElement() {
+            DATA.tabs[activeTabIdx].elements.splice(activeElIdx, 1);
+            closeInspector();
+            updateUI();
+        }
+
+        function closeInspector() { document.getElementById('inspector').classList.remove('open'); }
+
+        function updateUI() {
+            const uiName = document.getElementById('ui-name').value;
+            document.getElementById('prev-ui-name').innerText = uiName;
+            
+            const tabsList = document.getElementById('tabs-list');
+            const mockNav = document.getElementById('mock-nav');
+            const mockContent = document.getElementById('mock-content');
+            
+            tabsList.innerHTML = ""; mockNav.innerHTML = ""; mockContent.innerHTML = "";
+
+            DATA.tabs.forEach((t, i) => {
+                const isAct = i === activeTabIdx;
+                tabsList.innerHTML += `
+                    <div class="tab-card" style="border-color:${isAct?'var(--accent)':'#1a1a24'}">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-weight:800; font-size:14px;">${t.title}</span>
+                            <button class="mini-btn" onclick="activeTabIdx=${i};updateUI()">Select</button>
+                        </div>
+                        ${isAct ? `
+                            <div class="add-grid">
+                                <button class="mini-btn" onclick="addEl('Button')">Button</button>
+                                <button class="mini-btn" onclick="addEl('Toggle')">Toggle</button>
+                                <button class="mini-btn" onclick="addEl('Slider')">Slider</button>
+                                <button class="mini-btn" onclick="addEl('Dropdown')">Dropdown</button>
+                                <button class="mini-btn" onclick="addEl('Input')">Input</button>
+                                <button class="mini-btn" onclick="addEl('Keybind')">Keybind</button>
+                                <button class="mini-btn" onclick="addEl('Paragraph')">Paragraph</button>
+                            </div>
+                            <div class="el-list">
+                                ${t.elements.map((el, ei) => `
+                                    <div class="el-item" onclick="openInspector(${i}, ${ei})">
+                                        <span style="font-size:12px; font-weight:600;">${el.title}</span>
+                                        <span class="el-type-tag">${el.type}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+
+                mockNav.innerHTML += `<div style="padding:10px; font-size:13px; color:${isAct?'#fff':'#444'}">${t.title}</div>`;
+                if(isAct) {
+                    document.getElementById('prev-tab-title').innerText = t.title;
+                    t.elements.forEach(el => {
+                        mockContent.innerHTML += `<div style="background:#111; padding:12px; border-radius:10px; border:1px solid #222; margin-bottom:8px; font-size:12px;">
+                            <b>${el.title}</b><br><small style="opacity:0.4">${el.desc}</small>
+                        </div>`;
+                    });
+                }
+            });
+            lucide.createIcons();
+        }
+
+        function exportScript() {
+            const name = document.getElementById('ui-name').value;
+            const intro = document.getElementById('intro-text').value;
+            const logo = document.getElementById('intro-logo').value;
+
+            let lua = `-- DarkzScript\nlocal word = "${intro}"\nlocal logo_id = "rbxassetid://${logo}"\n\n`;
+            lua += `local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()\n`;
+            lua += `local Window = WindUI:CreateWindow({ Title = "${name}", Author = "Darkz", Background = "rbxassetid://yourbackgroundid" })\n\n`;
+
+            DATA.tabs.forEach(t => {
+                lua += `local Tab = Window:Tab({ Title = "${t.title}", Icon = "${t.icon}" })\n\n`;
+                t.elements.forEach(e => {
+                    if(e.type === 'Slider') {
+                        lua += `Tab:Slider({ Title = "${e.title}", Desc = "${e.desc}", Min = ${e.min}, Max = ${e.max}, Callback = function(v) ${e.code} end })\n`;
+                    } else if(e.type === 'Dropdown') {
+                        lua += `Tab:Dropdown({ Title = "${e.title}", Desc = "${e.desc}", Values = ${e.options}, Callback = function(v) ${e.code} end })\n`;
+                    } else {
+                        lua += `Tab:${e.type}({ Title = "${e.title}", Desc = "${e.desc}", Callback = function(v) ${e.code} end })\n`;
+                    }
+                });
+            });
+            copy(lua);
+            alert("Full Pro Script Exported!");
+        }
+
+        updateUI();
+    </script>
+</body>
+                  </html>
